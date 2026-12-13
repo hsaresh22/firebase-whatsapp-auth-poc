@@ -145,6 +145,8 @@ Reproduce each scenario together, compare what React and the backend remember, t
 
 ## Other open decisions
 
+See the [registration and hosting decision brief](DESIGN-CHOICES.md) for the cost comparison, proposed architecture and questions for LocalSurfari. No provider or deployment has been approved.
+
 - Decide what identifies an account, how to handle existing numbers and how users sign in again or recover access.
 - Compare WhatsApp providers, Malaysian pricing and delivery requirements before any live trial. Paid services require approval.
 - Agree on integration with the existing app separately.
