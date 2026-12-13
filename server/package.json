@@ -1,0 +1,11 @@
+{
+  "name": "localsurfari-server",
+  "private": true,
+  "scripts": {
+    "test": "node --test server.test.mjs",
+    "demo:user": "node demo-user.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  }
+}

@@ -1,0 +1,23 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f1f5ed; color: #103f41; font: 16px/1.5 system-ui, sans-serif; display: grid; place-items: center; min-height: 100svh; padding: 28px 16px }
+main { width: min(446px, 100%) }
+header { text-align: center; font: italic 900 34px Georgia, serif; letter-spacing: -2px; margin-bottom: 24px }
+section { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 14px 45px #194b4315 }
+img { display: block; width: 100% }
+form { padding: clamp(22px, 6vw, 36px) }
+small { font-size: 11px; letter-spacing: 1.6px; font-weight: 800; color: #09776d }
+h1 { font-size: 30px; line-height: 1.15; letter-spacing: -1.3px; margin: 10px 0 }
+p, aside { color: #506766 }
+p { margin: 0 0 24px }
+label, button { font-size: 14px; font-weight: 650 }
+input, button { display: block; width: 100%; border-radius: 12px; padding: 15px }
+input { border: 1px solid #adc5bf; font-size: 18px; margin-top: 6px; color: inherit }
+button { cursor: pointer; color: white; background: #006c63; border: none; margin-top: 20px; font-size: 16px }
+button:hover { background: #10484e }
+button:disabled { opacity: .7; cursor: wait }
+:focus-visible { outline: 3px solid #e58a57; outline-offset: 2px }
+footer { display: flex; justify-content: space-between }
+footer button, footer button:hover { background: transparent; color: #006c63; width: auto; padding: 0; font-size: 14px; text-decoration: underline }
+aside { text-align: center; font-size: 13px; margin-top: 22px }
+[role=status]:not(:empty) { margin-top: 10px; font-size: 14px; color: #843918 }
+label + label { display: block; margin-top: 12px }
