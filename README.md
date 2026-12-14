@@ -2,6 +2,32 @@
 
 An independent proof of concept for a LocalSurfari surf community app. The goal is to verify a phone number during registration and then establish a Firebase Authentication session. OTP is for registration only. The demo uses email and password for login.
 
+## Local architecture
+
+Open the [React app](http://127.0.0.1:5173) to register or sign in. Use the [Emulator dashboard](http://127.0.0.1:4000/auth) to inspect test accounts.
+
+```mermaid
+flowchart TD
+    Browser["Browser · React client<br/>Firebase Web SDK"]
+    Vite["Vite dev server<br/>127.0.0.1:5173"]
+    Node["Node.js registration server<br/>127.0.0.1:3000"]
+    Terminal["Node.js terminal<br/>Simulated WhatsApp delivery"]
+    Auth["Firebase Auth Emulator<br/>127.0.0.1:9099"]
+    Dashboard["Emulator dashboard<br/>127.0.0.1:4000"]
+
+    Vite -->|Serves the React app| Browser
+    Browser -->|Request code or register| Vite
+    Vite -->|Forwards /otp/ requests| Node
+    Node -->|Prints the six-digit code| Terminal
+    Node -->|Creates account via Admin SDK| Auth
+    Browser -->|Email and password sign-in| Auth
+    Dashboard -.->|Lists test accounts| Auth
+```
+
+**Registration** goes through Vite and Node.js. Copy the code from the Node.js terminal into the form. Node.js checks the code before creating the account.
+
+**Sign-in** goes directly from the browser to the Auth emulator. The Firebase Web SDK manages the session and clears it on sign-out. Returning users skip the OTP step.
+
 ## Milestone 1 — local OTP simulator
 
 Use Node.js 24.24.0 from the repository root. Install server dependencies on first use.
